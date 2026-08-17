@@ -1,0 +1,439 @@
+/* =========================
+   OVERALL PAGE
+========================= */
+
+.eligible-page {
+    min-height: 100vh;
+
+    background: #0f172a;
+
+    color: white;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.eligible-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 50px;
+
+    background: #172554;
+
+    border-bottom: 1px solid #263b70;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+.eligible-title {
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+/* Dashboard button */
+
+.back-dashboard-btn {
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.back-dashboard-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35);
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.eligible-container {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 45px 30px;
+}
+
+
+/* =========================
+   WELCOME
+========================= */
+
+.eligible-welcome {
+    margin-bottom: 30px;
+}
+
+
+.eligible-welcome h1 {
+    margin: 0;
+
+    font-size: 32px;
+
+    color: white;
+}
+
+
+.eligible-welcome p {
+    margin: 8px 0 0;
+
+    color: #cbd5e1;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   STUDENT SUMMARY
+========================= */
+
+.student-summary {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 45px;
+}
+
+
+.student-summary > div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    padding: 20px 25px;
+
+    background: #172554;
+
+    border: 1px solid #263b70;
+
+    border-radius: 12px;
+}
+
+
+.student-summary span {
+    font-size: 13px;
+
+    color: #94a3b8;
+}
+
+
+.student-summary strong {
+    font-size: 18px;
+
+    color: white;
+}
+
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: 23px;
+
+    color: white;
+}
+
+
+.section-heading p {
+    margin: 7px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   COMPANY GRID
+========================= */
+
+.company-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+/* =========================
+   COMPANY CARD
+========================= */
+
+.company-card {
+    padding: 25px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    color: #1e293b;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition: 0.3s;
+}
+
+
+.company-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================
+   COMPANY TOP
+========================= */
+
+.company-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.company-icon {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 12px;
+
+    background: #dbeafe;
+
+    font-size: 25px;
+}
+
+
+.eligible-badge {
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: #dcfce7;
+
+    color: #15803d;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   COMPANY NAME
+========================= */
+
+.company-card h3 {
+    margin: 0 0 20px;
+
+    font-size: 20px;
+
+    color: #1e293b;
+}
+
+
+/* =========================
+   COMPANY DETAILS
+========================= */
+
+.company-details {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+
+.company-details > div {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+.company-details span {
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+
+.company-details strong {
+    font-size: 14px;
+
+    color: #334155;
+}
+
+
+/* =========================
+   APPLY BUTTON
+========================= */
+
+.apply-btn {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.apply-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+
+/* =========================
+   NO COMPANIES
+========================= */
+
+.no-companies {
+    padding: 50px 30px;
+
+    background: #172554;
+
+    border: 1px solid #263b70;
+
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+
+.no-companies div {
+    font-size: 40px;
+}
+
+
+.no-companies h3 {
+    margin: 15px 0 8px;
+
+    font-size: 20px;
+}
+
+
+.no-companies p {
+    margin: 0;
+
+    color: #94a3b8;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .company-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .eligible-header {
+        padding: 15px 20px;
+    }
+
+    .eligible-title {
+        font-size: 20px;
+    }
+
+    .eligible-container {
+        padding: 30px 20px;
+    }
+
+    .student-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .company-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eligible-welcome h1 {
+        font-size: 26px;
+    }
+}

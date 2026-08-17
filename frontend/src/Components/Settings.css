@@ -1,0 +1,366 @@
+/* =========================
+   PAGE
+========================= */
+
+.settings-page {
+    min-height: 100vh;
+
+    background: #0f172a;
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.settings-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 50px;
+
+    background: #172554;
+
+    border-bottom: 1px solid #263b70;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+.settings-title {
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+   DASHBOARD BUTTON
+========================= */
+
+.settings-dashboard-btn {
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.settings-dashboard-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35);
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.settings-container {
+    width: 100%;
+
+    max-width: 500px;
+
+    margin: 50px auto;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.settings-heading {
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+
+.settings-heading h1 {
+    margin: 0 0 8px;
+
+    color: white;
+
+    font-size: 30px;
+}
+
+
+.settings-heading p {
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   WHITE SETTINGS CARD
+========================= */
+
+.settings-card {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 30px;
+
+    background: white;
+
+    color: #1e293b;
+
+    border-radius: 18px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================
+   CARD HEADING
+========================= */
+
+.settings-card-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding-bottom: 20px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+.settings-icon {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 55px;
+
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #dbeafe;
+
+    font-size: 27px;
+}
+
+
+.settings-card-heading h2 {
+    margin: 0;
+
+    color: #1e293b;
+
+    font-size: 22px;
+}
+
+
+.settings-card-heading p {
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   PASSWORD FORM
+========================= */
+
+.password-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+/* =========================
+   INPUT GROUP
+========================= */
+
+.input-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.input-group label {
+    color: #1e293b;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.input-group input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    background: white;
+
+    color: #1e293b;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+
+.input-group input:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+.input-group input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================
+   CHANGE PASSWORD BUTTON
+========================= */
+
+.change-password-btn {
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.change-password-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.3);
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.settings-message {
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .settings-header {
+        padding: 15px 20px;
+    }
+
+    .settings-title {
+        font-size: 20px;
+    }
+
+    .settings-container {
+        margin: 30px auto;
+
+        padding: 0 15px;
+    }
+
+    .settings-card {
+        padding: 25px;
+    }
+
+    .settings-heading h1 {
+        font-size: 26px;
+    }
+
+    .settings-dashboard-btn {
+        padding: 10px 16px;
+
+        font-size: 14px;
+    }
+}

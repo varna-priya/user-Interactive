@@ -1,0 +1,420 @@
+/* =========================================
+   MY APPLICATIONS PAGE
+========================================= */
+
+.applications-page {
+    min-height: 100vh;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    background: #0f172a;
+
+    padding: 45px 40px 70px;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.applications-header {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.applications-header h1 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.applications-header p {
+    margin-top: 12px;
+
+    color: #94a3b8;
+
+    font-size: 20px;
+}
+
+
+/* =========================================
+   APPLICATION GRID
+========================================= */
+
+.applications-grid {
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================
+   APPLICATION CARD
+========================================= */
+
+.application-card {
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    padding: 32px;
+
+    box-shadow:
+            0 12px 30px rgba(0, 0, 0, 0.25);
+
+    transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+            0 18px 40px rgba(0, 0, 0, 0.30);
+}
+
+
+/* =========================================
+   TOP SECTION
+========================================= */
+
+.application-top {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   COMPANY ICON
+========================================= */
+
+.company-icon {
+    width: 64px;
+
+    height: 64px;
+
+    background: #dbeafe;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 32px;
+}
+
+
+/* =========================================
+   STATUS BADGE
+========================================= */
+
+.status-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 18px;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* APPLIED */
+
+.status-badge.applied {
+    background: #dbeafe;
+
+    color: #2563eb;
+}
+
+
+/* SHORTLISTED */
+
+.status-badge.shortlisted {
+    background: #fef3c7;
+
+    color: #d97706;
+}
+
+
+/* SELECTED */
+
+.status-badge.selected {
+    background: #dcfce7;
+
+    color: #15803d;
+}
+
+
+/* REJECTED */
+
+.status-badge.rejected {
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+
+/* =========================================
+   COMPANY NAME
+========================================= */
+
+.company-name {
+    display: block;
+
+    width: 100%;
+
+    margin: 10px 0 30px;
+
+    text-align: center;
+
+    color: #0f172a !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    font-size: 27px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   APPLICATION INFO
+========================================= */
+
+.application-info {
+    width: 100%;
+}
+
+
+/* =========================================
+   INFO ROW
+========================================= */
+
+.info-row {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+/* LEFT SIDE */
+
+.info-row span {
+    color: #64748b;
+
+    font-size: 18px;
+
+    font-weight: 400;
+}
+
+
+/* RIGHT SIDE */
+
+.info-row strong {
+    color: #334155;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   EMPTY APPLICATION
+========================================= */
+
+.no-applications {
+    width: 100%;
+
+    max-width: 900px;
+
+    margin: 50px auto;
+
+    padding: 70px 30px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: #1e2f67;
+
+    border: 1px solid #334b91;
+
+    border-radius: 22px;
+}
+
+.empty-icon {
+    font-size: 55px;
+
+    margin-bottom: 15px;
+}
+
+.no-applications h2 {
+    color: #ffffff;
+
+    margin-bottom: 10px;
+
+    font-size: 28px;
+}
+
+.no-applications p {
+    color: #94a3b8;
+
+    font-size: 18px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .applications-page {
+        padding: 35px 25px 60px;
+    }
+
+    .applications-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .applications-header h1 {
+        font-size: 36px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .applications-page {
+        padding: 30px 15px 50px;
+    }
+
+    .applications-header {
+        margin-bottom: 30px;
+    }
+
+    .applications-header h1 {
+        font-size: 30px;
+    }
+
+    .applications-header p {
+        font-size: 17px;
+    }
+
+    .applications-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .application-card {
+        padding: 24px;
+
+        border-radius: 18px;
+    }
+
+    .company-icon {
+        width: 55px;
+
+        height: 55px;
+
+        font-size: 28px;
+    }
+
+    .status-badge {
+        padding: 9px 14px;
+
+        font-size: 14px;
+    }
+
+    .company-name {
+        font-size: 23px;
+
+        margin-bottom: 25px;
+    }
+
+    .info-row {
+        flex-direction: row;
+
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .info-row span,
+    .info-row strong {
+        font-size: 16px;
+    }
+}

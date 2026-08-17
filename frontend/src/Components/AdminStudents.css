@@ -1,0 +1,205 @@
+/* =========================
+   PAGE
+========================= */
+.admin-students-page {
+    min-height: 100vh;
+    background-color: #0f172a;
+    color: #ffffff;
+    font-family: inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
+.admin-students-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: #172554;
+    border-bottom: 1px solid #263b70;
+}
+
+.admin-students-header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.admin-students-header span {
+    padding: 8px 15px;
+    border-radius: 8px;
+    background: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.admin-students-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.admin-students-heading {
+    margin-bottom: 25px;
+}
+
+.admin-students-heading h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.admin-students-heading p {
+    margin-top: 5px;
+    color: #94a3b8;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+.search-container {
+    margin-bottom: 30px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-input::placeholder {
+    color: #94a3b8;
+}
+
+.search-input:focus {
+    border-color: #2563eb;
+}
+
+/* =========================
+   GRID & CARDS
+========================= */
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.student-card {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.student-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.student-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    background: #dbeafe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+.student-id {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.student-card h2 {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+    color: #0f172a !important;
+}
+
+/* =========================
+   CARD DETAILS
+========================= */
+.student-details {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.detail-row span {
+    color: #64748b !important;
+    font-size: 14px;
+}
+
+.detail-row strong {
+    color: #0f172a !important;
+    font-size: 14px;
+}
+
+/* =========================
+   RESUME BUTTON
+========================= */
+.resume-button-container {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-view-resume {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #2563eb;
+    color: #ffffff !important;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.btn-view-resume:hover {
+    background-color: #1d4ed8;
+}
+
+.no-students {
+    background: #ffffff;
+    color: #64748b;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .students-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .students-grid { grid-template-columns: 1fr; }
+}
