@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import { useNavigate } from "react-router-dom";
 import "./Register.css";
 
@@ -37,9 +38,9 @@ function CompanyRegister() {
         };
 
         axios.post(
-            "http://localhost:8080/companies",
-            companyData
-        )
+        `${API_URL}/companies`,
+         companyData
+)
             .then((response) => {
 
                 console.log("COMPANY REGISTERED:", response.data);

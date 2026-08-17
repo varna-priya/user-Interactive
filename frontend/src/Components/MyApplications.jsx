@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import "./MyApplications.css";
 
 function MyApplications() {
@@ -19,7 +20,7 @@ function MyApplications() {
         }
 
         axios.get(
-            `http://localhost:8080/applications/student/${student.id}`
+            `${API_URL}/applications/student/${student.id}`
         )
             .then((response) => {
 

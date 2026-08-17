@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import "./Resume.css";
 
 function Resume() {
@@ -41,7 +42,7 @@ function Resume() {
         console.log("File:", file.name);
 
         axios.post(
-            `http://localhost:8080/students/${student.id}/uploadResume`,
+             `${API_URL}/students/${student.id}/uploadResume`,
             formData
         )
             .then((response) => {
@@ -66,7 +67,7 @@ function Resume() {
     function viewResume() {
 
         window.open(
-            `http://localhost:8080/students/${student.id}/resume`,
+             `${API_URL}/students/${student.id}/resume`,
             "_blank"
         );
     }

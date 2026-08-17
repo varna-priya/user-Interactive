@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 function Login() {
@@ -31,7 +32,7 @@ function Login() {
         }
 
         axios.post(
-            "http://localhost:8080/students/login",
+            `${API_URL}/students/login`,
             {
                 email: email,
                 password: password

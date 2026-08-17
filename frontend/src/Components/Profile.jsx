@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import "./Profile.css";
 
 function Profile() {
@@ -37,7 +38,7 @@ function Profile() {
         };
 
         axios.put(
-            `http://localhost:8080/students/${student.id}`,
+             `${API_URL}/students/${student.id}`,
             updatedStudent
         )
             .then((response) => {

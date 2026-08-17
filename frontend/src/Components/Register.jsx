@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import { useNavigate } from "react-router-dom";
 import "./Register.css";
 
@@ -25,7 +26,7 @@ function Register() {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        axios.post("http://localhost:8080/students", formData)
+        axios.post(`${API_URL}/students`, formData)
             .then((response) => {
                 console.log("STUDENT REGISTERED:", response.data);
                 alert("Student Registered Successfully!");

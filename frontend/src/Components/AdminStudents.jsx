@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import "./AdminStudents.css";
 
 function AdminStudents() {
@@ -7,7 +8,7 @@ function AdminStudents() {
     const [searchTerm, setSearchTerm] = useState("");
 
     useEffect(() => {
-        axios.get("http://localhost:8080/students")
+        axios.get(`${API_URL}/students`)
             .then((response) => {
                 console.log("STUDENTS:", response.data);
                 setStudents(response.data);
@@ -88,7 +89,7 @@ function AdminStudents() {
                                 {/* View Resume Button */}
                                 <div className="resume-button-container">
                                     <a
-                                        href={`http://localhost:8080/students/${student.id}/resume`}
+                                        href={`${API_URL}/students/${student.id}/resume`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="btn-view-resume"

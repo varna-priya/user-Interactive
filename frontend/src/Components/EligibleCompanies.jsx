@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import "./EligibleCompanies.css";
 
 function EligibleCompanies() {
@@ -24,7 +25,7 @@ function EligibleCompanies() {
 
         // GET ELIGIBLE COMPANIES
         axios.get(
-            `http://localhost:8080/companies/eligibleStudent/${student.id}`
+            `${API_URL}/companies/eligibleStudent/${student.id}`
         )
             .then((response) => {
 
@@ -42,7 +43,7 @@ function EligibleCompanies() {
 
         // GET STUDENT APPLICATIONS
         axios.get(
-            `http://localhost:8080/applications/student/${student.id}`
+            `${API_URL}/applications/student/${student.id}`
         )
             .then((response) => {
 
@@ -84,7 +85,7 @@ function EligibleCompanies() {
 
 
         axios.post(
-            `http://localhost:8080/applications/${student.id}/${companyId}`
+            `${API_URL}/applications/${student.id}/${companyId}`
         )
             .then((response) => {
 

@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import API_URL from "../api";
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -22,7 +23,7 @@ function Dashboard() {
 
     function viewResume() {
         window.open(
-            `http://localhost:8080/students/${student.id}/resume`,
+             `${API_URL}/students/${student.id}/resume`,
             "_blank"
         );
     }

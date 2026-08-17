@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import "./AdminDashboard.css";
 
 function AdminDashboard() {
@@ -18,7 +19,7 @@ function AdminDashboard() {
 
     useEffect(() => {
 
-        axios.get("http://localhost:8080/students/count")
+        axios.get(`${API_URL}/students/count`)
             .then((response) => {
                 setTotalStudents(response.data);
             })
@@ -27,7 +28,7 @@ function AdminDashboard() {
             });
 
 
-        axios.get("http://localhost:8080/companies/count")
+       axios.get(`${API_URL}/companies/count`)
             .then((response) => {
                 setTotalCompanies(response.data);
             })
@@ -36,7 +37,7 @@ function AdminDashboard() {
             });
 
 
-        axios.get("http://localhost:8080/applications")
+        axios.get(`${API_URL}/applications`)
             .then((response) => {
                 setTotalApplications(response.data.length);
             })
@@ -45,7 +46,7 @@ function AdminDashboard() {
             });
 
 
-        axios.get("http://localhost:8080/applications/status/Selected")
+        axios.get(`${API_URL}/applications/status/Selected`)
             .then((response) => {
                 setSelected(response.data.length);
             })
@@ -54,7 +55,7 @@ function AdminDashboard() {
             });
 
 
-        axios.get("http://localhost:8080/applications/status/Rejected")
+        axios.get(`${API_URL}/applications/status/Rejected`)
             .then((response) => {
                 setRejected(response.data.length);
             })
@@ -63,7 +64,7 @@ function AdminDashboard() {
             });
 
 
-        axios.get("http://localhost:8080/applications/status/Applied")
+        axios.get(`${API_URL}/applications/status/Applied`)
             .then((response) => {
                 setApplied(response.data.length);
             })

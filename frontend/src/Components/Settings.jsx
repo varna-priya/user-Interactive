@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import "./Settings.css";
 
 function Settings() {
@@ -30,7 +31,7 @@ function Settings() {
         };
 
         axios.put(
-            `http://localhost:8080/students/changePassword/${student.id}`,
+            `${API_URL}/students/changePassword/${student.id}`,
             passwordData
         )
             .then((response) => {

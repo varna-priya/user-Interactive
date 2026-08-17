@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import "./AdminApplications.css";
 
 function AdminApplications() {
@@ -10,7 +11,7 @@ function AdminApplications() {
     // Get all applications
     useEffect(() => {
 
-        axios.get("http://localhost:8080/applications")
+        axios.get(`${API_URL}/applications`)
             .then((response) => {
 
                 console.log("APPLICATIONS:", response.data);
@@ -31,7 +32,7 @@ function AdminApplications() {
     function updateStatus(applicationId, status) {
 
         axios.put(
-            `http://localhost:8080/applications/${applicationId}/status?status=${status}`
+            `${API_URL}/applications/${applicationId}/status?status=${status}`
         )
             .then((response) => {
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import "./AdminCompanies.css";
 function AdminCompanies() {
 
@@ -7,7 +8,7 @@ function AdminCompanies() {
 
     useEffect(() => {
 
-        axios.get("http://localhost:8080/companies")
+        axios.get(`${API_URL}/companies`)
             .then((response) => {
 
                 console.log("COMPANIES:", response.data);
