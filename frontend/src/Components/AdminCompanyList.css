@@ -1,0 +1,40 @@
+/* Extract Button Styling */
+.btn-extract {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-extract:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-extract:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Company Table Basic Layout */
+.company-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.company-table th,
+.company-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.company-table th {
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+}

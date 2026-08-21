@@ -1,7 +1,16 @@
+/* ==========================================
+   1. MASTER FONT SETTING (Must be at Top)
+========================================== */
+*, *::before, *::after, button, input, textarea, select {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+/* ==========================================
+   2. PAGE STYLES
+========================================== */
 body {
   margin: 0;
   background-color: #f2f2f2;
-  font-family: Arial, sans-serif;
 }
 
 .container {

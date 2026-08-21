@@ -1,3 +1,2 @@
-const API_URL = "https://placement-backend-fa36d.containers.snapdeploy.app";
-
+const API_URL = "http://localhost:8080";
 export default API_URL;

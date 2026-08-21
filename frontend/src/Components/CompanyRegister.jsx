@@ -14,7 +14,9 @@ function CompanyRegister() {
         department: "",
         minCgpa: "",
         role: "",
-        packageAmount: ""
+        packageAmount: "",
+        location: "",      // NEW FIELD
+        driveDate: ""       // NEW FIELD
     });
 
     const handleChange = (e) => {
@@ -25,7 +27,6 @@ function CompanyRegister() {
     };
 
     const handleSubmit = (e) => {
-
         e.preventDefault();
 
         const companyData = {
@@ -34,31 +35,23 @@ function CompanyRegister() {
             department: formData.department,
             minCgpa: parseFloat(formData.minCgpa),
             role: formData.role,
-            packageAmount: parseFloat(formData.packageAmount)
+            packageAmount: parseFloat(formData.packageAmount),
+            location: formData.location,        // NEW FIELD
+            driveDate: formData.driveDate       // NEW FIELD (YYYY-MM-DD format)
         };
 
-        axios.post(
-        `${API_URL}/companies`,
-         companyData
-)
+        axios.post(`${API_URL}/companies`, companyData)
             .then((response) => {
-
                 console.log("COMPANY REGISTERED:", response.data);
-
                 alert("Company Registered Successfully!");
-
                 navigate("/companies");
-
             })
             .catch((error) => {
-
                 console.log("COMPANY REGISTRATION ERROR:", error);
-
                 const message =
                     error.response?.data?.message ||
                     error.response?.data ||
                     "Company Registration Failed!";
-
                 alert(message);
             });
     };
@@ -66,10 +59,7 @@ function CompanyRegister() {
     return (
         <div className="register-container">
 
-            <form
-                className="register-form"
-                onSubmit={handleSubmit}
-            >
+            <form className="register-form" onSubmit={handleSubmit}>
 
                 <h2>🏢 Company Registration</h2>
 
@@ -125,6 +115,26 @@ function CompanyRegister() {
                     name="packageAmount"
                     placeholder="Package (LPA)"
                     value={formData.packageAmount}
+                    onChange={handleChange}
+                    required
+                />
+
+                {/* NEW LOCATION FIELD */}
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Location (e.g. Bangalore, Chennai)"
+                    value={formData.location}
+                    onChange={handleChange}
+                    required
+                />
+
+                {/* NEW DRIVE DATE FIELD */}
+                <input
+                    type="date"
+                    name="driveDate"
+                    placeholder="Drive Date"
+                    value={formData.driveDate}
                     onChange={handleChange}
                     required
                 />
