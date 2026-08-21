@@ -32,19 +32,15 @@ function Login() {
             password: password
         })
         .then((response) => {
-            console.log("Login Success", response.data);
-
-            // Store student details in localStorage
-            localStorage.setItem("studentData", JSON.stringify(response.data));
-
-            alert("Welcome " + (response.data?.name || "Student"));
-
+            console.log("Login Success");
+            console.log(response.data);
+            alert("Welcome " + response.data.name);
             navigate("/dashboard", {
                 state: response.data
             });
         })
         .catch((error) => {
-            console.error("Login Error:", error);
+            console.log("Login Error:", error);
             alert("Invalid Email or Password");
         });
     }
