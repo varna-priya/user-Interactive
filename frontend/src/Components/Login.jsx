@@ -1,16 +1,15 @@
 import { useState } from "react";
 import axios from "axios";
 import API_URL from "../api";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom"; // Link add panniyachu
 import "./Login.css";
-function Login() {
 
+function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
 
     function handleLogin() {
-
         if (email === "") {
             alert("Please enter Email");
             return;
@@ -23,48 +22,32 @@ function Login() {
 
         // Admin login
         if (email === "admin@gmail.com" && password === "admin123") {
-
             alert("Welcome Admin");
-
             navigate("/admin-dashboard");
-
             return;
         }
 
-        axios.post(
-            `${API_URL}/students/login`,
-            {
-                email: email,
-                password: password
-            }
-        )
-            .then((response) => {
-
-                console.log("Login Success");
-                console.log(response.data);
-
-                alert("Welcome " + response.data.name);
-
-                navigate("/dashboard", {
-                    state: response.data
-                });
-
-            })
-            .catch((error) => {
-
-                console.log("Login Error:", error);
-
-                alert("Invalid Email or Password");
-
+        axios.post(`${API_URL}/students/login`, {
+            email: email,
+            password: password
+        })
+        .then((response) => {
+            console.log("Login Success");
+            console.log(response.data);
+            alert("Welcome " + response.data.name);
+            navigate("/dashboard", {
+                state: response.data
             });
+        })
+        .catch((error) => {
+            console.log("Login Error:", error);
+            alert("Invalid Email or Password");
+        });
     }
-
 
     return (
         <div className="login-page">
-
             <div className="login-card">
-
                 <div className="login-logo">
                     🎓
                 </div>
@@ -76,9 +59,7 @@ function Login() {
                 </p>
 
                 <div className="input-group">
-
                     <label>Email</label>
-
                     <input
                         type="email"
                         placeholder="Enter your email"
@@ -87,14 +68,10 @@ function Login() {
                             setEmail(event.target.value);
                         }}
                     />
-
                 </div>
 
-
                 <div className="input-group">
-
                     <label>Password</label>
-
                     <input
                         type="password"
                         placeholder="Enter your password"
@@ -103,9 +80,7 @@ function Login() {
                             setPassword(event.target.value);
                         }}
                     />
-
                 </div>
-
 
                 <button
                     className="login-btn"
@@ -114,13 +89,20 @@ function Login() {
                     Login
                 </button>
 
+                {/* Register Link UI Updates */}
+                <div style={{ marginTop: "15px", textAlign: "center" }}>
+                    <p style={{ color: "#aaa", fontSize: "14px" }}>
+                        Don't have an account?{" "}
+                        <Link to="/register" style={{ color: "#4F46E5", fontWeight: "bold", textDecoration: "underline" }}>
+                            Register Here
+                        </Link>
+                    </p>
+                </div>
 
-                <p className="login-footer">
+                <p className="login-footer" style={{ marginTop: "15px" }}>
                     Placement Eligibility Checker
                 </p>
-
             </div>
-
         </div>
     );
 }
