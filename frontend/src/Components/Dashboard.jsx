@@ -1,10 +1,22 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
 function Dashboard() {
     const location = useLocation();
     const navigate = useNavigate();
-    const student = location.state;
+
+    // Persist student state across browser reloads
+    const [student, setStudent] = useState(() => {
+        return location.state || JSON.parse(localStorage.getItem("studentData")) || null;
+    });
+
+    useEffect(() => {
+        if (location.state) {
+            setStudent(location.state);
+            localStorage.setItem("studentData", JSON.stringify(location.state));
+        }
+    }, [location.state]);
 
     function openProfile() {
         navigate("/profile", { state: student });
@@ -15,6 +27,7 @@ function Dashboard() {
     }
 
     function handleLogout() {
+        localStorage.removeItem("studentData");
         navigate("/");
     }
 
@@ -34,11 +47,11 @@ function Dashboard() {
                 <section className="student-info">
                     <div className="info-card">
                         <span>Department</span>
-                        <h2>{student?.department}</h2>
+                        <h2>{student?.department || "N/A"}</h2>
                     </div>
                     <div className="info-card">
                         <span>CGPA</span>
-                        <h2>{student?.cgpa}</h2>
+                        <h2>{student?.cgpa || "N/A"}</h2>
                     </div>
                 </section>
 
@@ -51,7 +64,6 @@ function Dashboard() {
                             <p>View your profile</p>
                         </button>
 
-                        {/* Indha card-a click panna dhaan ATS + Save Resume page-ku pogum */}
                         <button className="action-card" onClick={openResume}>
                             <div className="action-icon">📄</div>
                             <h3>Upload & Check ATS</h3>

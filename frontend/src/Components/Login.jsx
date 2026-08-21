@@ -34,17 +34,17 @@ function Login() {
         .then((response) => {
             console.log("Login Success", response.data);
 
-            // Safe name extraction (undefined aagama irukka)
-            const userName = response.data?.name || response.data?.studentName || email.split('@')[0];
+            // Store student details in localStorage
+            localStorage.setItem("studentData", JSON.stringify(response.data));
 
-            alert("Welcome " + userName);
+            alert("Welcome " + (response.data?.name || "Student"));
 
             navigate("/dashboard", {
                 state: response.data
             });
         })
         .catch((error) => {
-            console.log("Login Error:", error);
+            console.error("Login Error:", error);
             alert("Invalid Email or Password");
         });
     }
@@ -68,9 +68,7 @@ function Login() {
                         type="email"
                         placeholder="Enter your email"
                         value={email}
-                        onChange={(event) => {
-                            setEmail(event.target.value);
-                        }}
+                        onChange={(event) => setEmail(event.target.value)}
                     />
                 </div>
 
@@ -80,20 +78,14 @@ function Login() {
                         type="password"
                         placeholder="Enter your password"
                         value={password}
-                        onChange={(event) => {
-                            setPassword(event.target.value);
-                        }}
+                        onChange={(event) => setPassword(event.target.value)}
                     />
                 </div>
 
-                <button
-                    className="login-btn"
-                    onClick={handleLogin}
-                >
+                <button className="login-btn" onClick={handleLogin}>
                     Login
                 </button>
 
-                {/* Register Link UI Updates */}
                 <div style={{ marginTop: "15px", textAlign: "center" }}>
                     <p style={{ color: "#aaa", fontSize: "14px" }}>
                         Don't have an account?{" "}
