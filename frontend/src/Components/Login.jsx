@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import API_URL from "../api";
-import { useNavigate, Link } from "react-router-dom"; // Link add panniyachu
+import { useNavigate, Link } from "react-router-dom";
 import "./Login.css";
 
 function Login() {
@@ -32,9 +32,13 @@ function Login() {
             password: password
         })
         .then((response) => {
-            console.log("Login Success");
-            console.log(response.data);
-            alert("Welcome " + response.data.name);
+            console.log("Login Success", response.data);
+
+            // Safe name extraction (undefined aagama irukka)
+            const userName = response.data?.name || response.data?.studentName || email.split('@')[0];
+
+            alert("Welcome " + userName);
+
             navigate("/dashboard", {
                 state: response.data
             });
