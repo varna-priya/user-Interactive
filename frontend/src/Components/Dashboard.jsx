@@ -1,10 +1,25 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import "./Dashboard.css";
 
 function Dashboard() {
     const location = useLocation();
     const navigate = useNavigate();
-    const student = location.state;
+    const [student, setStudent] = useState(null);
+
+    useEffect(() => {
+        // 1. Check state first
+        if (location.state && location.state.name) {
+            setStudent(location.state);
+            localStorage.setItem("student", JSON.stringify(location.state));
+        } else {
+            // 2. Fallback to LocalStorage
+            const savedStudent = localStorage.getItem("student");
+            if (savedStudent && savedStudent !== "undefined") {
+                setStudent(JSON.parse(savedStudent));
+            }
+        }
+    }, [location.state]);
 
     function openProfile() {
         navigate("/profile", { state: student });
@@ -15,6 +30,7 @@ function Dashboard() {
     }
 
     function handleLogout() {
+        localStorage.removeItem("student");
         navigate("/");
     }
 
@@ -27,18 +43,18 @@ function Dashboard() {
 
             <main className="dashboard-container">
                 <section className="welcome-section">
-                    <h1>Welcome, {student?.name || "Student"} 👋</h1>
+                    <h1>Welcome, {student ? student.name : "Student"} 👋</h1>
                     <p>Track your placement journey from here.</p>
                 </section>
 
                 <section className="student-info">
                     <div className="info-card">
                         <span>Department</span>
-                        <h2>{student?.department}</h2>
+                        <h2>{student ? student.department : "N/A"}</h2>
                     </div>
                     <div className="info-card">
                         <span>CGPA</span>
-                        <h2>{student?.cgpa}</h2>
+                        <h2>{student ? student.cgpa : "N/A"}</h2>
                     </div>
                 </section>
 

@@ -28,29 +28,37 @@ function Login() {
         }
 
         axios.post(`${API_URL}/students/login`, {
-            email: email,
-            password: password
+            email: email.trim(),
+            password: password.trim()
         })
-        .then((response) => {
-            console.log("Login Success");
-            console.log(response.data);
-            alert("Welcome " + response.data.name);
-            navigate("/dashboard", {
-                state: response.data
+            .then((response) => {
+                console.log("Login Success Data:", response.data);
+
+                const studentData = response.data;
+
+                if (studentData && studentData.name) {
+                    // Save student data permanently in Local Storage
+                    localStorage.setItem("student", JSON.stringify(studentData));
+
+                    alert("Welcome " + studentData.name);
+
+                    navigate("/dashboard", {
+                        state: studentData
+                    });
+                } else {
+                    alert("Invalid student data received from server");
+                }
+            })
+            .catch((error) => {
+                console.log("Login Error:", error);
+                alert("Invalid Email or Password");
             });
-        })
-        .catch((error) => {
-            console.log("Login Error:", error);
-            alert("Invalid Email or Password");
-        });
     }
 
     return (
         <div className="login-page">
             <div className="login-card">
-                <div className="login-logo">
-                    🎓
-                </div>
+                <div className="login-logo">🎓</div>
 
                 <h1>Placement Portal</h1>
 
