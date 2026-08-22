@@ -1,26 +1,26 @@
 package com.placement.placementeligibilitychecker.controller;
 
-import com.placement.placementeligibilitychecker.model.LoginRequest;
 import com.placement.placementeligibilitychecker.model.Student;
+import com.placement.placementeligibilitychecker.model.LoginRequest;
+import com.placement.placementeligibilitychecker.model.ChangePasswordDTO;
 import com.placement.placementeligibilitychecker.service.StudentService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.placement.placementeligibilitychecker.model.ChangePasswordDTO;
-import java.util.List;
 import org.springframework.web.multipart.MultipartFile;
-import java.io.IOException;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
+
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/students")
 public class StudentController {
 
@@ -47,8 +47,7 @@ public class StudentController {
 
     // Update Student
     @PutMapping("/{id}")
-    public Student updateStudent(@PathVariable Integer id,
-                                 @RequestBody Student student) {
+    public Student updateStudent(@PathVariable Integer id, @RequestBody Student student) {
         return service.updateStudent(id, student);
     }
 
@@ -90,15 +89,13 @@ public class StudentController {
 
     // Eligible Students
     @GetMapping("/eligible/{department}/{cgpa}")
-    public List<Student> getEligibleStudents(@PathVariable String department,
-                                             @PathVariable double cgpa) {
+    public List<Student> getEligibleStudents(@PathVariable String department, @PathVariable double cgpa) {
         return service.getEligibleStudents(department, cgpa);
     }
 
     // Update Placement Status
     @PutMapping("/{id}/status")
-    public Student updatePlacementStatus(@PathVariable Integer id,
-                                         @RequestParam String status) {
+    public Student updatePlacementStatus(@PathVariable Integer id, @RequestParam String status) {
         return service.updatePlacementStatus(id, status);
     }
 
@@ -108,35 +105,39 @@ public class StudentController {
         return service.getTotalStudents();
     }
 
-    // Login
+    // Login (Updated with ResponseEntity wrapper for full JSON payload)
     @PostMapping("/login")
-    public Student login(@RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        if (request == null || request.getEmail() == null || request.getPassword() == null) {
+            return ResponseEntity.badRequest().body("Email and Password are required");
+        }
 
-        return service.login(
-                request.getEmail(),
-                request.getPassword()
-        );
+        Student student = service.login(request.getEmail(), request.getPassword());
+
+        if (student != null) {
+            return ResponseEntity.ok(student);
+        }
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid Email or Password");
     }
+
     @GetMapping("/profile/{id}")
-    public Student getProfile(@PathVariable Integer id)
-    {
+    public Student getProfile(@PathVariable Integer id) {
         return service.getProfile(id);
     }
+
     @PutMapping("/changePassword/{id}")
-    public String changePassword(@PathVariable Integer id,
-                                 @RequestBody ChangePasswordDTO passwordDTO)
-    {
+    public String changePassword(@PathVariable Integer id, @RequestBody ChangePasswordDTO passwordDTO) {
         return service.changePassword(id, passwordDTO);
     }
+
     @PostMapping("/{id}/uploadResume")
-    public String uploadResume(@PathVariable Integer id,
-                               @RequestParam("file") MultipartFile file) throws IOException
-    {
+    public String uploadResume(@PathVariable Integer id, @RequestParam("file") MultipartFile file) throws IOException {
         return service.uploadResume(id, file);
     }
+
     @GetMapping("/{id}/resume")
     public ResponseEntity<Resource> viewResume(@PathVariable Integer id) throws IOException {
-
         Student student = service.getStudentById(id);
 
         if (student == null || student.getResume() == null) {
@@ -144,7 +145,6 @@ public class StudentController {
         }
 
         Path path = Paths.get("uploads/" + student.getResume());
-
         Resource resource = new UrlResource(path.toUri());
 
         if (!resource.exists()) {
@@ -152,10 +152,8 @@ public class StudentController {
         }
 
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "inline; filename=\"" + student.getResume() + "\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + student.getResume() + "\"")
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(resource);
     }
-
 }

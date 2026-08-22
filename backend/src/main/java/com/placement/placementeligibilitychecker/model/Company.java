@@ -1,6 +1,9 @@
 package com.placement.placementeligibilitychecker.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "company")
@@ -14,22 +17,28 @@ public class Company {
     private String role;
     private double packageAmount; // e.g., 6.5 (LPA)
     private String department;    // Target Department (e.g., CSE, ECE, ALL)
-    private double minCgpa;        // Cutoff CGPA
-    private String driveDate;     // Interview Date
+    private double minCgpa;       // Cutoff CGPA
+    private String email;         // HR Email
     private String location;      // Work Location
+
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate driveDate;  // Interview / Drive Date
 
     // Default Constructor (Required by JPA/Hibernate)
     public Company() {
     }
 
     // Parameterized Constructor
-    public Company(Integer id, String companyName, String role, double packageAmount, String department, double minCgpa, String driveDate, String location) {
+    public Company(Integer id, String companyName, String role, double packageAmount, String department, double minCgpa, String email, String location, LocalDate driveDate) {
         this.id = id;
         this.companyName = companyName;
         this.role = role;
         this.packageAmount = packageAmount;
         this.department = department;
         this.minCgpa = minCgpa;
+        this.email = email;
+        this.location = location;
+        this.driveDate = driveDate;
     }
 
     // Getters and Setters
@@ -81,12 +90,12 @@ public class Company {
         this.minCgpa = minCgpa;
     }
 
-    public String getDriveDate() {
-        return driveDate;
+    public String getEmail() {
+        return email;
     }
 
-    public void setDriveDate(String driveDate) {
-        this.driveDate = driveDate;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getLocation() {
@@ -95,5 +104,13 @@ public class Company {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public LocalDate getDriveDate() {
+        return driveDate;
+    }
+
+    public void setDriveDate(LocalDate driveDate) {
+        this.driveDate = driveDate;
     }
 }

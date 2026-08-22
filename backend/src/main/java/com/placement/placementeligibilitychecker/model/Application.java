@@ -18,7 +18,9 @@ public class Application {
     private Company company;
 
     private String status;
-
+    @Lob
+    @Column(name = "resume_data", columnDefinition = "LONGBLOB")
+    private byte[] resumeData;
     public Application() {
     }
 
@@ -52,5 +54,12 @@ public class Application {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+    public byte[] getResumeData() {
+        return resumeData;
+    }
+
+    public void setResumeData(byte[] resumeData) {
+        this.resumeData = resumeData;
     }
 }

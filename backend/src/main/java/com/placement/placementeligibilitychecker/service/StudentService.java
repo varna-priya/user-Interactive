@@ -26,20 +26,38 @@ public class StudentService {
     private ApprovedStudentRepository approvedStudentRepository;
 
 
-    // Add Student (With Database Pre-Approved & Duplicate Email Check)
+    // Add Student (Robust Case-Insensitive Check & Space Removal)
     public Student addStudent(Student student) {
 
-        // 1. Check if email is present in approved_students database table
-        boolean isApproved = approvedStudentRepository.findByEmail(student.getEmail()).isPresent();
+        if (student.getEmail() == null || student.getEmail().trim().isEmpty()) {
+            throw new RuntimeException("Email is required!");
+        }
+
+        String cleanEmail = student.getEmail().trim().toLowerCase();
+
+        // 1. Check if email is in the pre-approved database table (Case & Space Insensitive)
+        boolean isApproved = approvedStudentRepository.findAll().stream()
+                .anyMatch(app -> app.getEmail() != null && app.getEmail().trim().equalsIgnoreCase(cleanEmail));
 
         if (!isApproved) {
             throw new RuntimeException("Access Denied! Your email is not in the college approved list.");
         }
 
-        // 2. Check if student already registered in student table
-        List<Student> existingStudents = studentRepository.findByEmail(student.getEmail());
-        if (!existingStudents.isEmpty()) {
-            throw new RuntimeException("Email is already registered!");
+        // 2. Check if student is already registered
+        List<Student> existingStudents = studentRepository.findAll();
+        for (Student s : existingStudents) {
+            if (s.getEmail() != null && s.getEmail().trim().equalsIgnoreCase(cleanEmail)) {
+                throw new RuntimeException("Email is already registered!");
+            }
+        }
+
+        // Set clean data & default status if missing
+        student.setEmail(cleanEmail);
+        if (student.getPassword() != null) {
+            student.setPassword(student.getPassword().trim());
+        }
+        if (student.getPlacementStatus() == null || student.getPlacementStatus().isEmpty()) {
+            student.setPlacementStatus("NOT_PLACED");
         }
 
         return studentRepository.save(student);
@@ -141,9 +159,27 @@ public class StudentService {
     }
 
 
-    // Login
+    // Login (Robust Case-Insensitive & Whitespace-Safe Check)
     public Student login(String email, String password) {
-        return studentRepository.findByEmailAndPassword(email, password);
+        if (email == null || password == null) {
+            return null;
+        }
+
+        String cleanEmail = email.trim().toLowerCase();
+        String cleanPassword = password.trim();
+
+        // 1. Search all students and match email/password iteratively
+        List<Student> allStudents = studentRepository.findAll();
+        for (Student s : allStudents) {
+            if (s.getEmail() != null && s.getPassword() != null) {
+                if (s.getEmail().trim().equalsIgnoreCase(cleanEmail) &&
+                        s.getPassword().trim().equals(cleanPassword)) {
+                    return s;
+                }
+            }
+        }
+
+        return null;
     }
 
 

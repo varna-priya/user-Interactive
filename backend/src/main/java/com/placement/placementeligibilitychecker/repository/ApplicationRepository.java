@@ -12,7 +12,11 @@ public interface ApplicationRepository
 
     List<Application> findByStudentId(Integer studentId);
 
+    // View Applications
     List<Application> findByCompanyId(Integer companyId);
+
+    // Extract Mail & CSV Export
+    List<Application> findByCompanyIdAndStatus(Integer companyId, String status);
 
     Application findByStudentIdAndCompanyId(
             Integer studentId,
