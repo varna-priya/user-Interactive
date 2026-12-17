@@ -13,6 +13,7 @@ function EligibleCompanies() {
     const [resumeFile, setResumeFile] = useState(null);
     const [loading, setLoading] = useState(false);
     const [atsResult, setAtsResult] = useState(null);
+    const [submissionError, setSubmissionError] = useState("");
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -48,6 +49,7 @@ function EligibleCompanies() {
         setSelectedCompany(company);
         setResumeFile(null);
         setAtsResult(null);
+        setSubmissionError("");
     }
 
     // Close Modal
@@ -55,12 +57,13 @@ function EligibleCompanies() {
         setSelectedCompany(null);
         setResumeFile(null);
         setAtsResult(null);
-        setLoading(false);
+        setSubmissionError("");
     }
 
     // Submit Application with ATS evaluation
     function handleApplyWithAts(e) {
         e.preventDefault();
+        if (loading || (atsResult && atsResult.submitted !== false)) return;
         if (!resumeFile) {
             alert("Please upload your resume PDF!");
             return;
@@ -71,20 +74,14 @@ function EligibleCompanies() {
 
         setLoading(true);
         setAtsResult(null);
+        setSubmissionError("");
 
-        axios.post(`${API_URL}/applications/${student.id}/${selectedCompany.id}/applyWithAts`, formData, {
-            headers: { "Content-Type": "multipart/form-data" }
-        })
+        axios.post(`${API_URL}/applications/${student.id}/${selectedCompany.id}/applyWithAts`, formData)
             .then((response) => {
-                setLoading(false);
                 const data = response.data;
                 setAtsResult(data);
 
-                // If score >= 50, DB save success
-                if (data.score >= 50 || data.eligible) {
-                    alert(`🎉 Applied Successfully! ATS Score: ${data.score}/100`);
-
-                    // Add new application to state
+                if (data.submitted === true) {
                     setApplications((prev) => [
                         ...prev,
                         { company: { id: selectedCompany.id }, status: "Applied" }
@@ -92,10 +89,18 @@ function EligibleCompanies() {
                 }
             })
             .catch((error) => {
-                setLoading(false);
-                console.log("ATS APPLY ERROR:", error);
-                alert(error.response?.data || "Failed to process ATS evaluation");
-            });
+                const data = error.response?.data;
+                if (data?.submitted === false) {
+                    setSubmissionError(`Application was not submitted. ${data.message || "Please try again."}`);
+                    return;
+                }
+                const isPlainText = error.response?.headers?.["content-type"]?.startsWith("text/plain");
+                setSubmissionError(
+                    (isPlainText && typeof data === "string" ? data : data?.message)
+                    || "Submission could not be confirmed. Check My Applications before trying again."
+                );
+            })
+            .finally(() => setLoading(false));
     }
 
     function goBack() {
@@ -201,7 +206,7 @@ function EligibleCompanies() {
                     <div className="modal-content">
                         <div className="modal-header">
                             <h2>Apply for {selectedCompany.companyName}</h2>
-                            <button className="close-btn" onClick={closeModal}>✖</button>
+                            <button className="close-btn" onClick={closeModal} disabled={loading} aria-label="Close">✖</button>
                         </div>
 
                         <p className="modal-subtitle">
@@ -214,22 +219,27 @@ function EligibleCompanies() {
                                 type="file"
                                 accept=".pdf"
                                 onChange={(e) => setResumeFile(e.target.files[0])}
+                                    disabled={loading}
                                 required
                             />
 
-                            <button type="submit" className="scan-apply-btn" disabled={loading}>
+                            <button type="submit" className="scan-apply-btn" disabled={loading || (atsResult !== null && atsResult.submitted !== false)}>
                                 {loading ? "Scanning ATS & Applying..." : "🚀 Scan Resume & Apply"}
                             </button>
                         </form>
 
-                        {/* ATS RESULT DISPLAY */}
-                        {atsResult && (
-                            <div className="ats-modal-result">
-                                <h3>ATS Score: <span className={atsResult.score >= 50 ? "score-green" : "score-red"}>{atsResult.score} / 100</span></h3>
+                        {submissionError && (
+                            <div className="low-score-warning" role="alert">{submissionError}</div>
+                        )}
 
-                                {atsResult.score < 50 ? (
+                        {atsResult && (
+                            <div className="ats-modal-result" role="status">
+                                <h3>ATS Score: {atsResult.score} / 100</h3>
+                                {atsResult.feedback && <p>{atsResult.feedback}</p>}
+
+                                {atsResult.submitted === false && (
                                     <div className="low-score-warning">
-                                        <p>⚠️ <strong>ATS Score is low!</strong> Application was NOT submitted. Please update your resume with missing keywords and try again.</p>
+                                        <p><strong>Application was not submitted.</strong> Review the feedback before trying again.</p>
 
                                         {atsResult.missingKeywords?.length > 0 && (
                                             <div className="keywords-box">
@@ -253,11 +263,17 @@ function EligibleCompanies() {
                                             </div>
                                         )}
                                     </div>
-                                ) : (
+                                )}
+
+                                {atsResult.submitted === true && (
                                     <div className="high-score-success">
-                                        <p>✅ Your resume passed the ATS scan! Application has been submitted to {selectedCompany.companyName}.</p>
+                                        <p>Application submitted to {selectedCompany.companyName}.</p>
                                         <button className="close-modal-done-btn" onClick={closeModal}>Done</button>
                                     </div>
+                                )}
+
+                                {typeof atsResult.submitted !== "boolean" && (
+                                    <p>Submission could not be confirmed. Check My Applications before trying again.</p>
                                 )}
                             </div>
                         )}
